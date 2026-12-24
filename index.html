@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gurpanth AI</title>
+<style>
+body{margin:0;background:#080e1c;color:white;font-family:Arial;text-align:center}
+header{padding:25px;color:#55aaff;font-size:28px;font-weight:bold}
+main{max-width:600px;margin:30px auto;padding:15px}
+#chat{height:55vh;overflow:auto;text-align:left;background:#111b30;border-radius:15px;padding:15px}
+.msg{padding:12px;margin:10px 0;border-radius:12px;background:#1c2b45}
+.user{background:#164b80}
+form{display:flex;gap:8px;margin-top:15px}
+input{flex:1;min-width:0;padding:14px;border:0;border-radius:10px}
+button{background:#1688ff;color:white;border:0;padding:14px;border-radius:10px}
+small{color:#8da5c5}
+</style>
+</head>
+<body>
+<header>🔵 GURPANTH AI</header>
+<main>
+<h2>Ask Gurpanth AI</h2>
+<small>Created by Gurpanth</small>
+<div id="chat">
+<div class="msg">Hello! I am Gurpanth AI. How can I help you?</div>
+</div>
+<form id="form">
+<input id="question" placeholder="Ask me anything..." required>
+<button>Send</button>
+</form>
+<p><small>Learning • Science • Maths • General Knowledge</small></p>
+</main>
+<script>
+const form=document.getElementById("form");
+const chat=document.getElementById("chat");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const input=document.getElementById("question");
+const q=input.value.trim();
+if(!q)return;
+chat.innerHTML+='<div class="msg user"></div>';
+chat.lastElementChild.textContent=q;
+chat.innerHTML+='<div class="msg">The AI brain is not connected yet. We are building it!</div>';
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+});
+</script>
+</body>
+</html>
